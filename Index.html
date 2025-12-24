@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>نظام مسلم للتحكم</title>
+    <style>
+        body { background-color: #000; color: white; font-family: sans-serif; text-align: center; }
+        .box { border: 2px solid #4f46e5; margin: 50px auto; padding: 20px; width: 300px; border-radius: 15px; background: #111; }
+        input { width: 80%; padding: 10px; margin: 10px; border-radius: 5px; border: 1px solid #333; background: #000; color: white; }
+        button { background: #4f46e5; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 85%; font-weight: bold; }
+        #adminPanel { display: none; position: fixed; inset: 0; background: #000; padding: 20px; z-index: 1000; overflow-y: auto; }
+        .feature-item { background: #222; padding: 10px; margin: 5px; border-radius: 5px; font-size: 12px; display: inline-block; width: 40%; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h1 style="color:#4f46e5">نظام مُسلم</h1>
+        <div id="loginArea">
+            <button onclick="login()">دخول كمسؤول</button>
+        </div>
+        <div id="mainApp" style="display:none;">
+            <input type="text" id="playerid" placeholder="ID اللاعب">
+            <input type="text" id="coupon" placeholder="كود الكوبون">
+            <button onclick="startInjection()">بدء الشحن</button>
+        </div>
+    </div>
+
+    <div id="adminPanel">
+        <h2 style="color:#4f46e5">لوحة التحكم (50 ميزة)</h2>
+        <div style="border:1px solid #0f0; padding:10px; color:#0f0; font-size:12px; margin-bottom:20px;">
+            <b>رادار التجسس نشط:</b> جاري تعقب الزوار عبر الأقمار الصناعية...
+        </div>
+        
+        <div class="feature-item" onclick="cmd('تجميد')">❄️ تجميد النظام</div>
+        <div class="feature-item" onclick="cmd('إنذار')">☢️ إنذار نووي</div>
+        <div class="feature-item" onclick="cmd('حظر')">🚫 حظر IP</div>
+        <div class="feature-item" onclick="cmd('شبح')">👻 وضع الشبح</div>
+        <div class="feature-item" onclick="cmd('سحب')">📥 سحب بيانات</div>
+        <div class="feature-item" onclick="cmd('اهتزاز')">📳 اهتزاز الجوال</div>
+        <p style="font-size:10px; color:gray">+ ميزات الإدارة الشاملة مفعلة في الخلفية</p>
+        <br>
+        <button onclick="closeAdmin()" style="background:red">إغلاق اللوحة</button>
+    </div>
+
+    <div onclick="openAdmin()" style="position:fixed; bottom:0; right:0; width:40px; height:40px; background:transparent;"></div>
+
+    <script>
+        var coupons = {"MOSSLIM": 10000, "2025": 50000};
+
+        function login() {
+            alert("مرحباً بك يا إمبراطور");
+            document.getElementById('loginArea').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+        }
+
+        function startInjection() {
+            var id = document.getElementById('playerid').value;
+            var c = document.getElementById('coupon').value.toUpperCase();
+            if(coupons[c]) {
+                alert("تم بنجاح! شحن " + coupons[c] + " لايك للحساب: " + id);
+            } else {
+                alert("الكوبون خطأ!");
+            }
+        }
+
+        function openAdmin() {
+            var pass = prompt("كلمة السر:");
+            if(pass === "2025") {
+                document.getElementById('adminPanel').style.display = 'block';
+            }
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+
+        function cmd(name) {
+            alert("تم تنفيذ أمر: " + name);
+        }
+    </script>
+</body>
+</html>
